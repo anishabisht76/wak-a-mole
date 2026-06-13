@@ -1,0 +1,93 @@
+/*  pink - #FE9EC7
+    darkpink - #FF9A9A
+    yellow - #F9F6C4
+    lightyellow - #FFDDAB
+    lightblue - #89D4FF
+    blue - #44ACFF
+    brown - #945034
+    green - #5F8B4C
+*/
+
+h1,
+h3 {
+    text-align: center;
+}
+
+#main-container {
+    width: 30rem;
+    margin: 3rem auto 0 auto;
+
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+/* Container for ghost + hole */
+.holes {
+    position: relative;
+
+    width: 82px;
+    height: 82px;
+
+    margin: 1rem;
+
+    overflow: hidden;
+}
+
+/* The actual black hole */
+.holes::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 20px;
+
+    background: black;
+    border-radius: 50%;
+
+    z-index: 2;
+}
+
+/* Ghost */
+.holes img {
+    position: absolute;
+
+    width: 60px;
+    height: 60px;
+
+    left: 50%;
+    bottom: 0;
+
+    z-index: 1;
+
+    transform: translate(-50%, 100%);
+
+    animation: popUp 2s ease-in-out forwards;
+}
+
+/* Ghost animation */
+@keyframes popUp {
+
+    /* Hidden underground */
+    0% {
+        transform: translate(-50%, 100%);
+    }
+
+    /* Rise out of hole */
+    25% {
+        transform: translate(-50%, 0%);
+    }
+
+    /* Stay visible */
+    75% {
+        transform: translate(-50%, 0%);
+    }
+
+    /* Go back underground */
+    100% {
+        transform: translate(-50%, 100%);
+    }
+}
